@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Global Retail POS - Day 1 Outline</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 2rem; max-width: 800px; }
+    h1, h2, h3, h4 { color: #12344d; }
+    h1 { border-bottom: 2px solid #ddd; padding-bottom: 0.4rem; margin-bottom: 1rem; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.2rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    h3 { margin-top: 1.4rem; }
+    h4 { margin-top: 1rem; font-weight: 600; }
+    ul { margin-left: 1.4rem; }
+    nav { background: #f5f7fb; border: 1px solid #dde3f0; padding: 1rem 1.4rem; border-radius: 8px; margin: 1.5rem 0 2rem; }
+    nav h2 { margin-top: 0; border: none; padding-bottom: 0; display: block; }
+    nav ul { list-style: none; padding-left: 0; margin-left: 0; }
+    nav li { margin: 0.25rem 0; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #145091; }
+    nav a:hover { text-decoration: underline; }
+    .tag { display: inline-block; background: #eef4ff; color: #12344d; padding: 0.18rem 0.7rem; border-radius: 999px; font-size: 0.82rem; margin-right: 0.5rem; }
+    .meta { font-size: 0.9rem; color: #555; margin-bottom: 0.25rem; }
+    .ts {
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: #145091;
+      padding: 0 0.25rem;
+      border-radius: 999px;
+      background: #e8f0ff;
+      white-space: nowrap;
+    }
+    .ts:hover {
+      text-decoration: underline;
+      background: #d6e4ff;
+    }
+    .yt-container {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      width: 960px;
+      height: 540px;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+    }
+    .yt-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    @media (max-width: 1200px) {
+      body { margin-right: 360px; }
+    }
+    @media (max-width: 800px) {
+      .yt-container {
+        width: 260px;
+        height: 146px;
+      }
+      body { margin-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="yt-container">
+    <div id="ytplayer"></div>
+  </div>
+
+  <h1>Global Retail POS - Day 1 Outline</h1>
+  <nav>
+    <h2>Table of Contents</h2>
+    <ul>
+      <li>
+        <a href="#overview-plans">1. Overview &amp; Plan Structure</a>
+        <span class="ts" data-time="0:00">[00:00]</span>
+      </li>
+      <li>
+        <a href="#hardware">2. Hardware &amp; Device Options</a>
+        <span class="ts" data-time="0:55">[00:55]</span>
+      </li>
+      <li>
+        <a href="#genius-portal">3. Genius Portal (Back Office)</a>
+        <span class="ts" data-time="6:47">[06:47]</span>
+      </li>
+      <li>
+        <a href="#core-pos">4. Core POS Capabilities</a>
+        <span class="ts" data-time="8:21">[08:21]</span>
+      </li>
+      <li>
+        <a href="#payments-remote">5. Virtual Terminal, Digital Invoicing &amp; Order Ahead</a>
+        <span class="ts" data-time="9:56">[09:56]</span>
+      </li>
+      <li>
+        <a href="#customer-module">6. Customer Module (CRM Foundation)</a>
+        <span class="ts" data-time="14:14">[14:14]</span>
+      </li>
+      <li>
+        <a href="#value-added">7. Value-Added Solutions (Advanced &amp; Complete)</a>
+        <span class="ts" data-time="16:26">[16:26]</span>
+      </li>
+      <li>
+        <a href="#complete-plans">8. Genius Complete Plans (Shops &amp; Age Regulated)</a>
+        <span class="ts" data-time="35:21">[35:21]</span>
+      </li>
+      <li>
+        <a href="#pricing">9. Pricing Model (US &amp; Canada)</a>
+        <span class="ts" data-time="1:28:15">[1:28:15]</span>
+      </li>
+      <li>
+        <a href="#differentiation">10. Differentiation vs. Competitors</a>
+      </li>
+      <li>
+        <a href="#fit">11. Fit, Non-Fit &amp; Example Use Cases</a>
+        <span class="ts" data-time="35:21">[35:21]</span>
+      </li>
+      <li>
+        <a href="#qa">12. Q&amp;A / Roadmap Callouts</a>
+      </li>
+    </ul>
+  </nav>
+
+  <h2 id="overview-plans">
+    1. Overview &amp; Plan Structure
+    <span class="ts" data-time="0:00">[00:00]</span>
+  </h2>
+
+  <h3>1.1 Product definition</h3>
+  <ul>
+    <li><strong>Genius for Retail</strong> is Global Payments' cloud-based retail POS platform for:
+      <ul>
+        <li>Small to mid-sized retailers (shops).</li>
+        <li>Simple food operations without full table service (e.g., cafes, bakeries, food carts, food trucks).</li>
+        <li>Age-regulated environments (e.g., liquor, tobacco, vape, cigar, and specific age-restricted items).</li>
+      </ul>
+    </li>
+    <li>Positioned as a single platform that combines POS with growth tools (analytics, marketing, loyalty, reputation, etc.).</li>
+  </ul>
+
+  <h3>1.2 Plan tiers</h3>
+  <ul>
+    <li><strong>Genius Essentials</strong>
+      <ul>
+        <li>Core POS: item library, payments, reporting, discounts, inventory management.</li>
+        <li>No bundled value-added services besides the base customer module.</li>
+      </ul>
+    </li>
+    <li><strong>Genius Advanced</strong>
+      <ul>
+        <li>Includes all Essentials capabilities.</li>
+        <li>Adds value-added services:
+          <ul>
+            <li>Payment analytics (new vs. returning customers, foot traffic, revenue trends).</li>
+            <li>Google Business Profile integration and Google Ads management.</li>
+            <li>Email marketing with templates, automations, and metrics (sent, bounces, opens, clicks).</li>
+            <li>Competitive benchmarking vs. similar merchants.</li>
+            <li>Customer demographics and geographic heat maps.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><strong>Genius Complete</strong> (verticalized)
+      <ul>
+        <li>Includes everything in Advanced.</li>
+        <li>Adds:
+          <ul>
+            <li>Reputation management (review aggregation and response tools).</li>
+            <li>Loyalty (points-based, phone-number-driven program).</li>
+          </ul>
+        </li>
+        <li>Offered as:
+          <ul>
+            <li><strong>Complete for Shops</strong> - general retail and simple food with order-ahead, loyalty, reputation.</li>
+            <li><strong>Complete for Services</strong> - service businesses; roadmap includes appointments and cards on file.</li>
+            <li><strong>Complete for Age Regulated</strong> - age verification, complex taxes, and age-restricted items.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>1.3 Regional availability</h3>
+  <ul>
+    <li><strong>United States</strong>
+      <ul>
+        <li>Plans: Essentials, Advanced, Complete for Shops, Complete for Age Regulated (Services planned).</li>
+      </ul>
+    </li>
+    <li><strong>Canada</strong>
+      <ul>
+        <li>Currently: Essentials and Advanced.</li>
+        <li>Complete (Shops, Services, Age Regulated) planned but not yet available.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="hardware">
+    2. Hardware &amp; Device Options
+    <span class="ts" data-time="0:55">[00:55]</span>
+  </h2>
+
+  <h3>2.1 Handheld devices</h3>
+  <ul>
+    <li><strong>Pax A920 Max</strong> (primary handheld going forward)
+      <ul>
+        <li>Upgraded from standard A920:
+          <ul>
+            <li>Twice the flash storage and memory.</li>
+            <li>Faster processor.</li>
+          </ul>
+        </li>
+        <li>6.5&quot; full HD screen with slimmer bezels and more modern look.</li>
+        <li>Dual-band Wi-Fi (2.4 GHz and 5 GHz) plus cellular connectivity.</li>
+      </ul>
+    </li>
+    <li><strong>Pax A920</strong> (legacy)
+      <ul>
+        <li>Still used, especially as the paired payment terminal with the Elo Z30.</li>
+        <li>Wi-Fi + cellular, but without the Max's performance and dual-band enhancements.</li>
+      </ul>
+    </li>
+    <li><strong>Use cases</strong>
+      <ul>
+        <li>Merchants without a full countertop setup.</li>
+        <li>Mobile/on-the-go use (trade shows, pop-ups, field work, curbside).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.2 Countertop solution</h3>
+  <ul>
+    <li><strong>Elo Z30</strong> + <strong>Pax A920</strong>
+      <ul>
+        <li><strong>Elo Z30</strong>
+          <ul>
+            <li>Acts as the main POS touchscreen interface.</li>
+            <li>No integrated card reader.</li>
+          </ul>
+        </li>
+        <li><strong>Pax A920</strong>
+          <ul>
+            <li>Configured purely as a payment terminal when paired with the Z30.</li>
+            <li>POS front end resides on the Z30, not on the payment device.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.3 Mix-and-match architecture</h3>
+  <ul>
+    <li>Merchant can deploy:
+      <ul>
+        <li>Handheld-only.</li>
+        <li>Countertop-only.</li>
+        <li>Hybrid (handhelds + countertop).</li>
+      </ul>
+    </li>
+    <li>All devices share a common cloud back end:
+      <ul>
+        <li>Sales entered on handhelds are visible on countertop and vice versa.</li>
+        <li>Supports mixed environments (e.g., in-store plus event/truck sales).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.4 Add-on peripherals</h3>
+  <ul>
+    <li>Additional charging cradles for handhelds.</li>
+    <li>Printers (local and remote) for receipts or labels.</li>
+    <li>Barcode scanners:
+      <ul>
+        <li>UPC scanning at POS for speed.</li>
+        <li>Back-office use when connected to a PC (e.g., building item library).</li>
+      </ul>
+    </li>
+    <li>Cash drawers for merchants still handling cash.</li>
+  </ul>
+
+  <h2 id="genius-portal">
+    3. Genius Portal (Back Office)
+    <span class="ts" data-time="6:47">[06:47]</span>
+  </h2>
+
+  <h3>3.1 Role of the portal</h3>
+  <ul>
+    <li>Central back office/admin console for Genius for Retail.</li>
+    <li>Single place to manage configuration, catalog, users, reporting, and value-added tools.</li>
+  </ul>
+
+  <h3>3.2 User experience</h3>
+  <ul>
+    <li>Shared visual language with POS:
+      <ul>
+        <li>Same brand, icons, and design language as the front end.</li>
+      </ul>
+    </li>
+    <li>Embedded app tray:
+      <ul>
+        <li>Quick access to value-added apps (loyalty, email, Google, analytics, etc.).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3.3 Functional areas</h3>
+  <ul>
+    <li>Item library management (SKUs, price, tax rules, categories, modifiers).</li>
+    <li>Sales and tax reporting.</li>
+    <li>Transaction lookup and management.</li>
+    <li>Employee/user management and role-based permissions.</li>
+  </ul>
+
+  <h3>3.4 Marketplace</h3>
+  <ul>
+    <li>In-portal marketplace where merchants can:
+      <ul>
+        <li>Upgrade and order additional tools (e.g., loyalty, reputation).</li>
+        <li>Adopt new features as they are rolled out.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="core-pos">
+    4. Core POS Capabilities
+    <span class="ts" data-time="8:21">[08:21]</span>
+  </h2>
+
+  <h3>4.1 Standard POS functions</h3>
+  <ul>
+    <li>Card payments (chip/tap/swipe per device).</li>
+    <li>Reporting (sales, taxes, time-based views).</li>
+    <li>Discounting at line or ticket level.</li>
+    <li>Inventory management appropriate for small/mid retail.</li>
+  </ul>
+
+  <h3>4.2 Dual pricing (cash discounting)</h3>
+  <ul>
+    <li>Cash discounting implemented as <strong>dual pricing</strong>:
+      <ul>
+        <li>Card price and cash price both shown clearly.</li>
+        <li>Customer chooses the option; improves transparency vs. obscure surcharges.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>4.3 Tax handling</h3>
+  <ul>
+    <li>Multiple taxes per item:
+      <ul>
+        <li>Standard sales tax plus item-specific taxes (sugar, tobacco, alcohol, fireworks/safety, etc.).</li>
+      </ul>
+    </li>
+    <li>Well-suited to jurisdictions with complex tax setups, especially for age-regulated goods.</li>
+  </ul>
+
+  <h3>4.4 Modifiers</h3>
+  <ul>
+    <li>Supports simple modifiers (size, flavor, add-ons).</li>
+    <li>Not intended for deeply nested restaurant-style modifier trees.</li>
+  </ul>
+
+  <h2 id="payments-remote">
+    5. Virtual Terminal, Digital Invoicing &amp; Order Ahead
+    <span class="ts" data-time="9:56">[09:56]</span>
+  </h2>
+
+  <h3>5.1 Virtual Terminal (VT)</h3>
+  <ul>
+    <li>Resides in the Genius Portal; no separate VT portal needed.</li>
+    <li>Used for:
+      <ul>
+        <li>Phone payments (card-not-present).</li>
+        <li>Back-office processing when card is not physically present.</li>
+      </ul>
+    </li>
+    <li>Options:
+      <ul>
+        <li>Tip entry.</li>
+        <li>Tax-exempt flag.</li>
+        <li>External invoice/reference number.</li>
+        <li>Custom description.</li>
+        <li>Email/SMS receipts.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>5.2 Digital invoicing / Pay-by-link</h3>
+  <ul>
+    <li>Invoices created in POS or portal.</li>
+    <li>Customer receives an email with invoice details and a secure <strong>Pay</strong> button.</li>
+    <li>Customer can pay:
+      <ul>
+        <li>In store (card-present), or</li>
+        <li>Online via the link (card-not-present).</li>
+      </ul>
+    </li>
+    <li>Important revenue driver across:
+      <ul>
+        <li>Services (job billing).</li>
+        <li>Retail (special orders/pre-orders).</li>
+        <li>Food (catering deposits/balances).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>5.3 Order Ahead</h3>
+  <ul>
+    <li>Auto-generated website tied to item catalog.</li>
+    <li>Scope: order-ahead with <strong>pickup in store</strong> (no delivery management).</li>
+    <li>Merchant:
+      <ul>
+        <li>Links or embeds the site from their main site.</li>
+        <li>Promotes via marketing and QR codes.</li>
+      </ul>
+    </li>
+    <li>Customer:
+      <ul>
+        <li>Browses catalog, places orders ahead of time.</li>
+        <li>Saves as a Progressive Web App (PWA) on their phone for app-like access.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="customer-module">
+    6. Customer Module (CRM Foundation)
+    <span class="ts" data-time="14:14">[14:14]</span>
+  </h2>
+
+  <ul>
+    <li>Included across all plans.</li>
+    <li>Stores customer profiles, spend, and visit history.</li>
+    <li>Enables:
+      <ul>
+        <li>Lifetime value tracking.</li>
+        <li>Receipt lookup and reprints without the original paper receipt.</li>
+        <li>Future appointments/cards-on-file workflows (especially for Services).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="value-added">
+    7. Value-Added Solutions (Advanced &amp; Complete)
+    <span class="ts" data-time="16:26">[16:26]</span>
+  </h2>
+
+  <h3>7.1 Payment analytics</h3>
+  <ul>
+    <li>Card-based analytics (credit/debit), not cash.</li>
+    <li>Shows:
+      <ul>
+        <li>New vs. returning customers.</li>
+        <li>Foot traffic and visit frequency.</li>
+        <li>Revenue trends over time.</li>
+      </ul>
+    </li>
+    <li>Used to:
+      <ul>
+        <li>Evaluate marketing channels (email, radio, mailers, etc.).</li>
+        <li>Run A/B tests on offers and campaigns.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>7.2 Google Business Profile &amp; Google Ads</h3>
+  <ul>
+    <li><strong>Google Business Profile</strong>
+      <ul>
+        <li>Set up and manage hours, location, contact details, photos, and more.</li>
+        <li>Direct impact on search visibility.</li>
+      </ul>
+    </li>
+    <li><strong>Google Ads</strong>
+      <ul>
+        <li>Configure and run campaigns from within Genius Portal.</li>
+        <li>Tie campaign results back to payment analytics and demographics.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>7.3 Email marketing</h3>
+  <ul>
+    <li>Built-in email platform with:
+      <ul>
+        <li>Templates and campaign builder.</li>
+        <li>Automation (signups, anniversaries, etc.).</li>
+      </ul>
+    </li>
+    <li>Metrics:
+      <ul>
+        <li>Sent, bounced, opened, and clicked counts.</li>
+      </ul>
+    </li>
+    <li>Aims to replace third-party email tools for many merchants.</li>
+  </ul>
+
+  <h3>7.4 Competitive benchmarking</h3>
+  <ul>
+    <li>Uses MCC/SIC and processor data to compare merchant vs. peers.</li>
+    <li>Shows:
+      <ul>
+        <li>Average ticket size.</li>
+        <li>Customer spend patterns.</li>
+        <li>Competitor busy days and times.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>7.5 Customer demographics</h3>
+  <ul>
+    <li>Demographics:
+      <ul>
+        <li>Age, gender.</li>
+        <li>Presence of children.</li>
+        <li>Income and education bands.</li>
+      </ul>
+    </li>
+    <li>Geographic insight:
+      <ul>
+        <li>Top postal codes rendered as a heat map.</li>
+        <li>Shows where customers do and do not come from to guide marketing.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>7.6 Reputation management (Complete)</h3>
+  <ul>
+    <li>Aggregates reviews from multiple platforms (e.g., Google, Yelp, Grubhub, Facebook).</li>
+    <li>Dashboard:
+      <ul>
+        <li>Overall star rating and review volume.</li>
+        <li>Breakdown by source.</li>
+        <li>Ability to respond from one place.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>7.7 Loyalty (Complete)</h3>
+  <ul>
+    <li>Phone-number-based customer identification.</li>
+    <li>Points-based earning and redemption configured by merchant.</li>
+    <li>Designed for quick enrollment at the POS.</li>
+  </ul>
+
+  <h2 id="complete-plans">
+    8. Genius Complete Plans (Shops &amp; Age Regulated)
+    <span class="ts" data-time="35:21">[35:21]</span>
+  </h2>
+
+  <h3>8.1 Complete for Shops</h3>
+  <ul>
+    <li>Segment: wide range of general retailers and simple food operations.</li>
+    <li>Includes:
+      <ul>
+        <li>All Advanced capabilities.</li>
+        <li>Loyalty and reputation tools.</li>
+        <li>Order ahead site and PWA experience.</li>
+      </ul>
+    </li>
+    <li>Roadmap includes integrated online store offering around 2026.</li>
+  </ul>
+
+  <h3>8.2 Complete for Age Regulated</h3>
+  <ul>
+    <li>Segment:
+      <ul>
+        <li>Liquor, tobacco, vape, cigar, and other age-restricted retailers.</li>
+      </ul>
+    </li>
+    <li>Emphasis on:
+      <ul>
+        <li>Age verification flows.</li>
+        <li>Complex tax scenarios.</li>
+        <li>Future case-pack and liquor-style features.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="pricing">
+    9. Pricing Model (US &amp; Canada)
+    <span class="ts" data-time="1:28:15">[1:28:15]</span>
+  </h2>
+
+  <h3>9.1 Structure</h3>
+  <ul>
+    <li><strong>Software</strong>: monthly fee based on plan (Essentials, Advanced, Complete variants).</li>
+    <li><strong>Hardware</strong>: per device/peripheral as:
+      <ul>
+        <li>Monthly (rental/financing), or</li>
+        <li>One-time purchase.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>9.2 United States</h3>
+  <ul>
+    <li>Full plan set available including Complete tiers.</li>
+    <li>Hardware:
+      <ul>
+        <li>A la carte SKUs.</li>
+        <li>Pre-configured bundles for quoting convenience (pricing is equivalent, but easier for sales teams).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>9.3 Canada</h3>
+  <ul>
+    <li>Currently Essentials and Advanced only.</li>
+    <li>Hardware all a la carte (no bundles yet).</li>
+    <li>SIM cards available; temporary Rogers SIM issue noted with fix in progress.</li>
+  </ul>
+
+  <h2 id="differentiation">
+    10. Differentiation vs. Competitors
+  </h2>
+  <ul>
+    <li><strong>In-house stack</strong>:
+      <ul>
+        <li>POS, portal, analytics, marketing, demographics, benchmarking, loyalty, reputation, and marketplace largely built and operated by Global Payments.</li>
+      </ul>
+    </li>
+    <li><strong>Reduced fragmentation</strong>:
+      <ul>
+        <li>Merchant deals with one support organization.</li>
+        <li>Less reliance on third-party integrations that can cause finger-pointing when problems arise.</li>
+      </ul>
+    </li>
+    <li><strong>Curated marketplace</strong>:
+      <ul>
+        <li>Focus on deeply integrated, owned solutions rather than a large, loosely controlled app store.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="fit">
+    11. Fit, Non-Fit &amp; Example Use Cases
+    <span class="ts" data-time="35:21">[35:21]</span>
+  </h2>
+
+  <h3>11.1 Ideal merchant profile</h3>
+  <ul>
+    <li>Wants a simple, intuitive POS UI for staff.</li>
+    <li>Needs flexibility in hardware: handheld, countertop, or hybrid.</li>
+    <li>Has relatively straightforward item/modifier structures.</li>
+    <li>Interested in growing revenue via analytics, marketing, and loyalty.</li>
+  </ul>
+
+  <h3>11.2 Not a good fit</h3>
+  <ul>
+    <li>Full-service/ table-service restaurants that need:
+      <ul>
+        <li>Table mapping and seat-based ordering.</li>
+        <li>Delivery integrations.</li>
+        <li>Kitchen display systems (KDS) and recipe management.</li>
+      </ul>
+    </li>
+    <li>Those cases should use <strong>Genius for Restaurants</strong> instead.</li>
+  </ul>
+
+  <h3>11.3 Example personas</h3>
+
+  <h4>Darius - Bodega / Convenience Store</h4>
+  <ul>
+    <li>Needs:
+      <ul>
+        <li>Complex per-item taxes (sugar, tobacco, alcohol, safety, etc.).</li>
+        <li>Age verification for restricted items.</li>
+        <li>Online advertising and competitor benchmarking.</li>
+      </ul>
+    </li>
+    <li>Recommended: <strong>Genius Complete for Age Regulated</strong>.</li>
+  </ul>
+
+  <h4>Jim - Food Cart / Food Truck</h4>
+  <ul>
+    <li>Needs:
+      <ul>
+        <li>Reduced paper receipt usage.</li>
+        <li>Discount tracking.</li>
+        <li>Order-ahead and pickup experience for customers.</li>
+      </ul>
+    </li>
+    <li>Recommended: <strong>Genius Complete for Shops</strong> (order ahead, loyalty, digital receipts).</li>
+  </ul>
+
+  <h4>Ron - Simple Retail Owner Focused on Cash Flow</h4>
+  <ul>
+    <li>Concerned mainly with:
+      <ul>
+        <li>Cash flow.</li>
+        <li>Tax and transaction reporting.</li>
+      </ul>
+    </li>
+    <li>Less focused on advanced inventory and marketing.</li>
+    <li>Recommended: <strong>Genius Essentials</strong> (core POS and reporting only).</li>
+  </ul>
+
+  <h2 id="qa">
+    12. Q&amp;A / Roadmap Callouts
+  </h2>
+  <ul>
+    <li><strong>New GC26 Genius Countertop device</strong>:
+      <ul>
+        <li>Certification work underway for Genius for Retail and Genius for Restaurants.</li>
+      </ul>
+    </li>
+    <li><strong>Free POS with cash discounting</strong>:
+      <ul>
+        <li>Offered with Genius Advanced, subject to dealer configuration and terms.</li>
+      </ul>
+    </li>
+    <li><strong>Kiosk availability</strong>:
+      <ul>
+        <li>No kiosk support in Genius for Retail.</li>
+        <li>Kiosk support exists in Genius for Restaurants and Genius Enterprise POS.</li>
+      </ul>
+    </li>
+  </ul>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    var player;
+    var VIDEO_ID = "VISLSeDxz2I";
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("ytplayer", {
+        videoId: VIDEO_ID,
+        playerVars: {
+          modestbranding: 1,
+          rel: 0
+        }
+      });
+    }
+
+    function timeStringToSeconds(t) {
+      if (!t) return 0;
+      var parts = t.split(":").map(Number);
+      if (parts.length === 3) {
+        return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      } else if (parts.length === 2) {
+        return parts[0] * 60 + parts[1];
+      } else if (parts.length === 1) {
+        return parts[0] || 0;
+      }
+      return 0;
+    }
+
+    function jumpToTime(timeStr) {
+      var seconds = timeStringToSeconds(timeStr);
+      if (player && typeof player.seekTo === "function") {
+        player.seekTo(seconds, true);
+        if (typeof player.playVideo === "function") {
+          player.playVideo();
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var elements = document.querySelectorAll(".ts[data-time]");
+      elements.forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          var t = el.getAttribute("data-time");
+          if (t) {
+            jumpToTime(t);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

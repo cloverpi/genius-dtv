@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Global Retail POS - Day 3 Feature Overview</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 2rem; max-width: 800px; }
+    h1, h2, h3, h4 { color: #12344d; }
+    h1 { border-bottom: 2px solid #ddd; padding-bottom: 0.4rem; margin-bottom: 1rem; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.2rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    h3 { margin-top: 1.4rem; }
+    h4 { margin-top: 1rem; font-weight: 600; }
+    ul { margin-left: 1.4rem; }
+    nav { background: #f5f7fb; border: 1px solid #dde3f0; padding: 1rem 1.4rem; border-radius: 8px; margin: 1.5rem 0 2rem; }
+    nav h2 { margin-top: 0; border: none; padding-bottom: 0; display: block; }
+    nav ul { list-style: none; padding-left: 0; margin-left: 0; }
+    nav li { margin: 0.25rem 0; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #145091; }
+    nav a:hover { text-decoration: underline; }
+    .tag { display: inline-block; background: #eef4ff; color: #12344d; padding: 0.18rem 0.7rem; border-radius: 999px; font-size: 0.82rem; margin-right: 0.5rem; }
+    .meta { font-size: 0.9rem; color: #555; margin-bottom: 0.25rem; }
+    .ts {
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: #145091;
+      padding: 0 0.25rem;
+      border-radius: 999px;
+      background: #e8f0ff;
+      white-space: nowrap;
+    }
+    .ts:hover {
+      text-decoration: underline;
+      background: #d6e4ff;
+    }
+    .yt-container {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      width: 960px;
+      height: 540px;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+    }
+    .yt-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    @media (max-width: 1200px) {
+      body { margin-right: 360px; }
+    }
+    @media (max-width: 800px) {
+      .yt-container {
+        width: 260px;
+        height: 146px;
+      }
+      body { margin-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="yt-container">
+    <iframe
+      id="ytplayer"
+      src="https://www.youtube.com/embed/AYFajOq1aWA"
+      title="Global Retail POS Day 3"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <h1>Global Retail POS — Day 3 Feature Overview</h1>
+
+  <nav>
+    <h2>Table of Contents</h2>
+    <ul>
+      <li>
+        <a href="#customers-module">1. Customers Module &amp; Store Options</a>
+        <span class="ts" data-time="3:04">[00:03:04]</span>
+      </li>
+      <li>
+        <a href="#item-library">2. Item Library, Taxes, Modifiers &amp; Inventory</a>
+        <span class="ts" data-time="4:40">[00:04:40]</span>
+      </li>
+      <li>
+        <a href="#discounts">3. Discounts &amp; Promotions</a>
+        <span class="ts" data-time="1:00:00">[01:00:00]</span>
+      </li>
+      <li>
+        <a href="#item-screens">4. Item Screens, Categories &amp; Online Visibility</a>
+        <span class="ts" data-time="1:10:03">[01:10:03]</span>
+      </li>
+      <li>
+        <a href="#pos-workflow">5. POS Home, Sales Flow, Help &amp; Device Settings</a>
+        <span class="ts" data-time="1:24:00">[01:24:00]</span>
+      </li>
+      <li>
+        <a href="#returns-refunds">6. Completed Sales, Returns &amp; Refunds</a>
+        <span class="ts" data-time="1:40:11">[01:40:11]</span>
+      </li>
+      <li>
+        <a href="#sync-behavior">7. Device &amp; Data Sync Behavior</a>
+        <span class="ts" data-time="1:43:08">[01:43:08]</span>
+      </li>
+      <li>
+        <a href="#connectivity">8. Connectivity Requirements &amp; Network Setup</a>
+        <span class="ts" data-time="1:44:46">[01:44:46]</span>
+      </li>
+      <li>
+        <a href="#ordering-workflow">9. Ordering Workflow &amp; Deployment (Salesforce)</a>
+        <span class="ts" data-time="1:47:39">[01:47:39]</span>
+      </li>
+      <li>
+        <a href="#white-glove">10. White Glove Setup, Account Build &amp; Dealer Tools</a>
+        <span class="ts" data-time="1:52:11">[01:52:11]</span>
+      </li>
+      <li>
+        <a href="#qa-wrap">11. Q&amp;A &amp; Certification Logistics</a>
+        <span class="ts" data-time="1:55:02">[01:55:02]</span>
+      </li>
+    </ul>
+  </nav>
+
+  <h2 id="customers-module">
+    1. Customers Module &amp; Store Options
+    <span class="ts" data-time="3:04">[00:03:04]</span>
+  </h2>
+
+  <h3>1.1 Customers module in the portal</h3>
+  <ul>
+    <li>The <strong>Customers</strong> app appears in the Genius app tray and is used to:
+      <ul>
+        <li>Create and manage customer profiles.</li>
+        <li>Associate transactions with customers for history and reporting.</li>
+        <li>Enable future CRM/loyalty and customer-level analytics.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>1.2 Enabling customer association at POS</h3>
+  <ul>
+    <li>Store-level flag under <strong>Store Setup → Store Operations → Business Options</strong>:
+      <ul>
+        <li><strong>“Allow staff to associate new and existing customers to transactions”</strong>.</li>
+        <li>When enabled, the <strong>Customer</strong> button appears in POS so staff can attach customers to tickets.</li>
+      </ul>
+    </li>
+    <li>If the customer button is missing in POS, this flag is the first place to check.</li>
+  </ul>
+
+  <h2 id="item-library">
+    2. Item Library, Taxes, Modifiers &amp; Inventory
+    <span class="ts" data-time="4:40">[00:04:40]</span>
+  </h2>
+
+  <h3>2.1 Item Library basics</h3>
+  <ul>
+    <li>Primary navigation: <strong>Items → Item Library</strong> in the Genius Portal.</li>
+    <li>From the library merchants can:
+      <ul>
+        <li>Create new items (single, not import-based).</li>
+        <li>Access related configuration: <strong>Taxes, Modifiers, Item Alert Messages</strong>, etc.</li>
+        <li>Search existing items by name or code.</li>
+      </ul>
+    </li>
+    <li>Standard item fields:
+      <ul>
+        <li><strong>Name</strong>, <strong>Category</strong>, <strong>Open item</strong> toggle.</li>
+        <li><strong>Unit price</strong> (required for non-open items).</li>
+        <li><strong>Cost</strong> (optional but required for accurate margin/profit reporting).</li>
+        <li>Optional <strong>MSRP</strong>.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.2 Taxes &amp; tax groups</h3>
+  <ul>
+    <li>Taxes are configured per region (US vs Canada) but share a similar structure:
+      <ul>
+        <li>Define tax name, rate, and application (e.g., inventory, miscellaneous, receipt settings).</li>
+        <li>When a tax is saved, inventory can be attached directly from the tax screen (if not “all inventory”).</li>
+      </ul>
+    </li>
+    <li>Taxes can be assigned:
+      <ul>
+        <li>At the item level.</li>
+        <li>Via groups applied to many items at once.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.3 Modifiers &amp; modifier sets</h3>
+  <ul>
+    <li><strong>Modifiers</strong> model variations or add-ons:
+      <ul>
+        <li>Examples: size, color, gemstones, toppings, add-ons.</li>
+        <li>Each modifier can affect the price positively or negatively.</li>
+      </ul>
+    </li>
+    <li><strong>Modifier sets</strong>:
+      <ul>
+        <li>Groups of modifiers that can be attached to items in one step (e.g., “Gemstones”, “Coffee Sizes”).</li>
+        <li>Useful when the same options apply across many items.</li>
+        <li>Support <strong>required</strong> vs <strong>optional</strong> selection behavior.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.4 Inventory tracking &amp; physical counts</h3>
+  <ul>
+    <li>Inventory tracking can be configured to:
+      <ul>
+        <li>Track quantity on hand per item.</li>
+        <li>Trigger low-quantity alerts at POS once a threshold is reached.</li>
+      </ul>
+    </li>
+    <li>Two main ways to adjust inventory:
+      <ul>
+        <li><strong>Physical counts</strong>: replace existing quantities (full count of what is on the shelf).</li>
+        <li><strong>Item receiving</strong>: add quantities to existing on-hand stock (shipment receiving).</li>
+      </ul>
+    </li>
+    <li>Imports for inventory use the same ODS format as item imports; item IDs must not be changed for existing items.</li>
+  </ul>
+
+  <h3>2.5 Item imports (ODS templates)</h3>
+  <ul>
+    <li>Item imports use an <strong>ODS</strong> template:
+      <ul>
+        <li>Download from the portal; edit in software that supports ODS (e.g., Excel, Google Sheets).</li>
+        <li><strong>Apple Numbers is not supported</strong> for this file type.</li>
+      </ul>
+    </li>
+    <li><strong>Item ID</strong> behavior:
+      <ul>
+        <li>Generated by Genius when items are first created.</li>
+        <li>When importing the <strong>first</strong> time: leave Item ID blank — Genius will assign IDs.</li>
+        <li>When <strong>updating</strong> items: Item ID must be present and unchanged so the import updates the correct records.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.6 Barcodes &amp; scanning support</h3>
+  <ul>
+    <li>Items with manufacturer barcodes or UPCs can store those values in the <strong>Item Code</strong> field:
+      <ul>
+        <li>Once stored, those codes can be scanned at POS.</li>
+      </ul>
+    </li>
+    <li>Barcode generation/printing:
+      <ul>
+        <li>Genius for Retail does <strong>not yet generate barcodes</strong> natively.</li>
+        <li>Merchants can use third-party tools to generate barcodes, then import those codes into the item file.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.7 Order Ahead visibility flags</h3>
+  <ul>
+    <li>Items can be marked as available or not available for <strong>Order Ahead</strong>:
+      <ul>
+        <li>Useful when some products should not appear on the online ordering site.</li>
+        <li>Controlled per-item so merchants can tailor their online menu separately from in-store POS.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="discounts">
+    3. Discounts &amp; Promotions
+    <span class="ts" data-time="1:00:00">[01:00:00]</span>
+  </h2>
+
+  <h3>3.1 Discount types</h3>
+  <ul>
+    <li>Discounts appear in POS as options to be applied manually; they are not auto-applied promos.</li>
+    <li>Supported structures:
+      <ul>
+        <li><strong>Order-level</strong> vs <strong>item-level</strong> discounts.</li>
+        <li><strong>Percentage</strong> vs <strong>fixed amount</strong>.</li>
+        <li>Simple manual discounts (e.g., “Friends &amp; Family 10% off entire order”).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3.2 Restrictions &amp; eligibility</h3>
+  <ul>
+    <li>Discounts can be restricted by:
+      <ul>
+        <li><strong>Items or categories</strong> (e.g., no discounts on gift cards).</li>
+        <li><strong>Locations</strong> (multi-location merchants configure per store).</li>
+        <li><strong>User roles</strong> (manager-only “save-the-sale” discounts).</li>
+      </ul>
+    </li>
+    <li>Eligibility rules can include:
+      <ul>
+        <li>Minimum item counts (e.g., BOGO, “buy 3 get 1 free”).</li>
+        <li>Minimum spend thresholds for the order.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3.3 Manager approvals</h3>
+  <ul>
+    <li>High-impact discounts can require a <strong>manager PIN</strong>:
+      <ul>
+        <li>POS prompts for manager credentials when a restricted discount is applied.</li>
+        <li>Ensures control over discretionary or large-value discounts.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="item-screens">
+    4. Item Screens, Categories &amp; Online Visibility
+    <span class="ts" data-time="1:10:03">[01:10:03]</span>
+  </h2>
+
+  <h3>4.1 Item Screens concept</h3>
+  <ul>
+    <li><strong>Item Screens</strong> control the layout of buttons on the POS sales screen:
+      <ul>
+        <li>Group items into <strong>screens</strong> (e.g., Breakfast, Lunch, Jewelry, Stationery).</li>
+        <li>Use <strong>categories</strong> and <strong>subcategories</strong> for organization.</li>
+        <li>Define tile colors and icons for quick visual recognition.</li>
+      </ul>
+    </li>
+    <li>Multiple screens can be defined and assigned to devices or locations as needed.</li>
+  </ul>
+
+  <h3>4.2 Assigning items to screens</h3>
+  <ul>
+    <li>Items are attached to categories, then categories are placed onto item screens.</li>
+    <li>Once a category and its items are assigned and the device is <strong>synced</strong>, they appear as buttons at POS.</li>
+  </ul>
+
+  <h3>4.3 Order Ahead visibility from screens</h3>
+  <ul>
+    <li>Item visibility on Order Ahead menus can be controlled per item:
+      <ul>
+        <li>Disable items that should never appear online.</li>
+        <li>Allow others to be both in-store and Order Ahead.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="pos-workflow">
+    5. POS Home, Sales Flow, Help &amp; Device Settings
+    <span class="ts" data-time="1:24:00">[01:24:00]</span>
+  </h2>
+
+  <h3>5.1 POS home navigation</h3>
+  <ul>
+    <li>Key buttons on the POS home screen:
+      <ul>
+        <li><strong>Sales/Orders</strong>: launches the full sales workflow.</li>
+        <li><strong>Quick Sale</strong>: amount-only sale, no itemized ticket required.</li>
+        <li><strong>Completed Sales</strong>: view historical transactions and start refunds.</li>
+        <li><strong>Admin</strong>: opens the POS dashboard page in the Genius Portal.</li>
+      </ul>
+    </li>
+    <li>Portal access from the device respects:
+      <ul>
+        <li>Portal permissions.</li>
+        <li>MFA requirements.</li>
+        <li>Whether the user is allowed to access the merchant portal at all.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>5.2 Help and Support</h3>
+  <ul>
+    <li><strong>Help</strong>:
+      <ul>
+        <li>Available to all users regardless of permission level.</li>
+        <li>Links into the online help center for “how to” articles and procedures.</li>
+      </ul>
+    </li>
+    <li><strong>Support</strong>:
+      <ul>
+        <li>Shows contact information (phone, email) and hours of operation.</li>
+        <li>Gives staff a single place to find how to reach support.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>5.3 Register settings &amp; peripherals</h3>
+  <ul>
+    <li><strong>Register Settings</strong> screen configures:
+      <ul>
+        <li>Receipt printers.</li>
+        <li>Card readers (terminals).</li>
+        <li>Barcode/QR scanners.</li>
+        <li>Cash drawers.</li>
+        <li>Order Ahead/online order printers.</li>
+      </ul>
+    </li>
+    <li>Payment terminals:
+      <ul>
+        <li>For countertop setups, an <strong>Elo Z30</strong> register pairs with a <strong>PAX A920 Classic</strong> payment device.</li>
+        <li>Connection uses <strong>TCP/IP</strong>: configure the terminal’s IP address in register settings.</li>
+        <li>Default port is <strong>10009</strong>; normally this should not be changed.</li>
+        <li>The BroadPOS (gateway) app must be running on the A920 and user agreements accepted.</li>
+      </ul>
+    </li>
+    <li>Printers and drawers:
+      <ul>
+        <li>US and Canada use different supported receipt printer models (e.g., Star vs Epson).</li>
+        <li>Cash drawers typically connect through the receipt printer; test functions are available.</li>
+        <li>Online/Order Ahead printers can be separate or share the main receipt printer.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="returns-refunds">
+    6. Completed Sales, Returns &amp; Refunds
+    <span class="ts" data-time="1:40:11">[01:40:11]</span>
+  </h2>
+
+  <h3>6.1 Completed sales view</h3>
+  <ul>
+    <li>Completed sales can be searched by:
+      <ul>
+        <li>Transaction number.</li>
+        <li>Customer name.</li>
+        <li>Amount.</li>
+        <li>Card last four digits.</li>
+        <li>Date/time.</li>
+        <li>Tender type.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>6.2 Return and refund options</h3>
+  <ul>
+    <li>From a completed sale, staff can:
+      <ul>
+        <li>Refund the <strong>entire sale</strong>.</li>
+        <li>Refund <strong>selected items</strong>.</li>
+        <li>Issue an <strong>amount-only</strong> refund.</li>
+      </ul>
+    </li>
+    <li>Refund permissions are set by role; not all users can perform all refund types.</li>
+  </ul>
+
+  <h3>6.3 Card-present refunds</h3>
+  <ul>
+    <li>For card-present transactions:
+      <ul>
+        <li>Refunds usually do <strong>not</strong> require the card to be dipped or tapped again.</li>
+        <li>The system uses stored tokenized data from the original sale.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="sync-behavior">
+    7. Device &amp; Data Sync Behavior
+    <span class="ts" data-time="1:43:08">[01:43:08]</span>
+  </h2>
+
+  <h3>7.1 Communication model</h3>
+  <ul>
+    <li>Devices (countertop registers and handhelds) <strong>do not talk directly</strong> to each other.</li>
+    <li>Instead:
+      <ul>
+        <li>Each device syncs to the <strong>Genius Portal</strong>.</li>
+        <li>The portal then propagates updates to other devices at the same location.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>7.2 Automatically synced data</h3>
+  <ul>
+    <li>Continuously synced without manual action:
+      <ul>
+        <li><strong>Held orders</strong> — can be recalled on any device at that location.</li>
+        <li><strong>Completed orders</strong> — refunds can be run from any device at that location.</li>
+        <li><strong>User PIN/password changes</strong> and lockouts.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>7.3 Manually synced data</h3>
+  <ul>
+    <li>Requires a manual sync or logout/login:
+      <ul>
+        <li>New items and item changes.</li>
+        <li>New or updated discounts.</li>
+        <li>Tax changes.</li>
+        <li>Item screen layout changes.</li>
+      </ul>
+    </li>
+    <li>Manual sync is triggered with the <strong>Sync</strong> button on the POS home screen or by signing out and back in.</li>
+  </ul>
+
+  <h2 id="connectivity">
+    8. Connectivity Requirements &amp; Network Setup
+    <span class="ts" data-time="1:44:46">[01:44:46]</span>
+  </h2>
+
+  <h3>8.1 Handheld connectivity (PAX A920 Max)</h3>
+  <ul>
+    <li>Supports:
+      <ul>
+        <li><strong>Wi-Fi</strong>.</li>
+        <li><strong>Cellular</strong> connectivity with supported SIMs.</li>
+      </ul>
+    </li>
+    <li>Recommended for a good experience:
+      <ul>
+        <li>Roughly <strong>20 Mbps</strong> connection or better.</li>
+        <li>Consider using cellular if many devices are contending on Wi-Fi.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>8.2 Countertop connectivity (Elo Z30 + A920 Classic)</h3>
+  <ul>
+    <li><strong>Elo Z30</strong>:
+      <ul>
+        <li>Can use wired Ethernet or secured Wi-Fi (WPA2).</li>
+      </ul>
+    </li>
+    <li><strong>PAX A920 Classic</strong>:
+      <ul>
+        <li>Requires <strong>2.4 GHz</strong> Wi-Fi network.</li>
+        <li>Must be on the <strong>same network</strong> as the Elo Z30 to receive payment requests.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>8.3 Offline behavior</h3>
+  <ul>
+    <li><strong>Cash transactions</strong>:
+      <ul>
+        <li>Can be processed while internet is down.</li>
+        <li>Sync back to the portal once connectivity is restored.</li>
+      </ul>
+    </li>
+    <li><strong>Card transactions</strong>:
+      <ul>
+        <li>Full credit card store-and-forward is <strong>not yet available</strong>.</li>
+        <li>Online authorization is required at the time of sale.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="ordering-workflow">
+    9. Ordering Workflow &amp; Deployment (Salesforce)
+    <span class="ts" data-time="1:47:39">[01:47:39]</span>
+  </h2>
+
+  <h3>9.1 Salesforce business units &amp; plans</h3>
+  <ul>
+    <li>Orders are placed in Salesforce under business units such as:
+      <ul>
+        <li><strong>Genius for Retail – US</strong>.</li>
+        <li><strong>Genius for Retail – Canada</strong>.</li>
+      </ul>
+    </li>
+    <li>Dealers select:
+      <ul>
+        <li>Plan tier (e.g., Essentials, Advanced, Complete; availability varies by region).</li>
+        <li>Hardware form factor (handheld vs countertop).</li>
+      </ul>
+    </li>
+    <li>US may have bundles (software + hardware); Canada tends to be more <strong>a la carte</strong> on hardware.</li>
+  </ul>
+
+  <h3>9.2 Information for account build</h3>
+  <ul>
+    <li>Configuration teams use a boarding checklist capturing:
+      <ul>
+        <li>Business type (retail vs restaurant) and use case.</li>
+        <li>Tipping method and preferences.</li>
+        <li>Whether cash discounting or surcharging is used.</li>
+        <li>Whether <strong>invoicing</strong>, <strong>Order Ahead</strong> and <strong>Virtual Terminal</strong> should be enabled.</li>
+        <li>Special configurations (identifiers, age rules, etc.).</li>
+      </ul>
+    </li>
+    <li>Goal is to ship accounts as close to “ready to run” as possible.</li>
+  </ul>
+
+  <h3>9.3 App deployment &amp; hardware shipping</h3>
+  <ul>
+    <li>Typical pattern:
+      <ul>
+        <li>Hardware ships within a few business days after order.</li>
+        <li>Application configuration is completed shortly after checklist submission.</li>
+      </ul>
+    </li>
+    <li>Apps on devices:
+      <ul>
+        <li><strong>Countertop (Elo Z30)</strong>: Genius POS app.</li>
+        <li><strong>A920 Max handheld</strong>: Genius POS app + BroadPOS Gateway.</li>
+        <li><strong>A920 Classic (countertop payment device)</strong>: BroadPOS Gateway only.</li>
+      </ul>
+    </li>
+    <li>Hardware can be shipped:
+      <ul>
+        <li>To the dealer for on-site installation, or</li>
+        <li>Directly to the merchant location.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="white-glove">
+    10. White Glove Setup, Account Build &amp; Dealer Tools
+    <span class="ts" data-time="1:52:11">[01:52:11]</span>
+  </h2>
+
+  <h3>10.1 Welcome email &amp; credentials</h3>
+  <ul>
+    <li>After account build, merchants get a welcome email with:
+      <ul>
+        <li>Account ID.</li>
+        <li>Username.</li>
+        <li>Temporary password.</li>
+      </ul>
+    </li>
+    <li>On first login they are prompted to set a new password.</li>
+    <li>Dealers/admins configure:
+      <ul>
+        <li>User roles and access rights.</li>
+        <li>PIN-based POS logins if desired.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>10.2 White glove configuration services</h3>
+  <ul>
+    <li>White glove teams can:
+      <ul>
+        <li>Set up item libraries, taxes, discounts and item screens based on the boarding checklist.</li>
+        <li>Configure identifiers, age rules and key store settings.</li>
+        <li>Run installation calls and guide merchants through go-live.</li>
+      </ul>
+    </li>
+    <li>Dealers may still sell their own services while leveraging white glove work behind the scenes.</li>
+  </ul>
+
+  <h3>10.3 Future agency/dealer tools</h3>
+  <ul>
+    <li>Planned <strong>agency-level portal</strong> capabilities:
+      <ul>
+        <li>Single login for multiple merchants.</li>
+        <li>Portfolio view and quick merchant switching.</li>
+        <li>Central tools for building menus, managing configuration and troubleshooting.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="qa-wrap">
+    11. Q&amp;A &amp; Certification Logistics
+    <span class="ts" data-time="1:55:02">[01:55:02]</span>
+  </h2>
+
+  <h3>11.1 Dealer enablement details</h3>
+  <ul>
+    <li>Salesforce access:
+      <ul>
+        <li>Dealers with existing Genius-for-Restaurant Salesforce access will see <strong>Genius for Retail</strong> as an additional business unit once enabled.</li>
+      </ul>
+    </li>
+    <li>Post-training steps:
+      <ul>
+        <li>Admin team is notified of dealers who complete certification.</li>
+        <li>Once addenda are signed, the retail business unit is enabled in Salesforce for those users.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>11.2 Roadmap Q&amp;A</h3>
+  <ul>
+    <li>Topics addressed include:
+      <ul>
+        <li>Future features like nickel rounding (US), vendor management, and purchase orders.</li>
+        <li>Planned additional training sessions as new features launch.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <script>
+    (function () {
+      var VIDEO_ID = "AYFajOq1aWA";
+      var player = document.getElementById("ytplayer");
+      var baseUrl = "https://www.youtube.com/embed/" + VIDEO_ID;
+
+      function timeStringToSeconds(t) {
+        if (!t) return 0;
+        var parts = t.split(":").map(Number);
+        if (parts.length === 3) {
+          return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        } else if (parts.length === 2) {
+          return parts[0] * 60 + parts[1];
+        } else if (parts.length === 1) {
+          return parts[0] || 0;
+        }
+        return 0;
+      }
+
+      function jumpToTime(timeStr) {
+        var seconds = timeStringToSeconds(timeStr);
+        var url = baseUrl + "?start=" + seconds + "&autoplay=1";
+        player.src = url;
+      }
+
+      document.querySelectorAll(".ts[data-time]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          var t = el.getAttribute("data-time");
+          if (t) {
+            jumpToTime(t);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

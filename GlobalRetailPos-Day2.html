@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Global Retail POS - Day 2 Detailed Notes</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 2rem; max-width: 800px; }
+    h1, h2, h3, h4 { color: #12344d; }
+    h1 { border-bottom: 2px solid #ddd; padding-bottom: 0.4rem; margin-bottom: 1rem; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.2rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    h3 { margin-top: 1.4rem; }
+    h4 { margin-top: 1rem; font-weight: 600; }
+    ul { margin-left: 1.4rem; }
+    nav { background: #f5f7fb; border: 1px solid #dde3f0; padding: 1rem 1.4rem; border-radius: 8px; margin: 1.5rem 0 2rem; }
+    nav h2 { margin-top: 0; border: none; padding-bottom: 0; display: block; }
+    nav ul { list-style: none; padding-left: 0; margin-left: 0; }
+    nav li { margin: 0.25rem 0; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #145091; }
+    nav a:hover { text-decoration: underline; }
+    .tag { display: inline-block; background: #eef4ff; color: #12344d; padding: 0.18rem 0.7rem; border-radius: 999px; font-size: 0.82rem; margin-right: 0.5rem; }
+    .meta { font-size: 0.9rem; color: #555; margin-bottom: 0.25rem; }
+    .ts {
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: #145091;
+      padding: 0 0.25rem;
+      border-radius: 999px;
+      background: #e8f0ff;
+      white-space: nowrap;
+    }
+    .ts:hover {
+      text-decoration: underline;
+      background: #d6e4ff;
+    }
+    .yt-container {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      width: 960px;
+      height: 540px;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+    }
+    .yt-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    @media (max-width: 1200px) {
+      body { margin-right: 360px; }
+    }
+    @media (max-width: 800px) {
+      .yt-container {
+        width: 260px;
+        height: 146px;
+      }
+      body { margin-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Replace REPLACE_WITH_VIDEO_ID with your actual YouTube video ID -->
+  <div class="yt-container">
+    <iframe
+      id="ytplayer"
+      src="https://www.youtube.com/embed/0UYcbjeJjzI"
+      title="Global Retail POS Day 2"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <h1>Global Retail POS - Day 2 Outline</h1>
+
+  <nav>
+    <h2>Table of Contents</h2>
+    <ul>
+      <li>
+        <a href="#session-overview">1. Session Overview and Focus</a>
+        <span class="ts" data-time="1:20">[00:01:20]</span>
+      </li>
+      <li>
+        <a href="#platform-history">2. Platform History and Branding Journey</a>
+        <span class="ts" data-time="7:00">[00:07:00]</span>
+      </li>
+      <li>
+        <a href="#hardware-overview">3. Hardware Overview and Merchant Fit</a>
+        <span class="ts" data-time="8:23">[00:08:23]</span>
+      </li>
+      <li>
+        <a href="#handheld-details">4. Handheld (Pax A920 Max) Details</a>
+        <span class="ts" data-time="9:33">[00:09:33]</span>
+      </li>
+      <li>
+        <a href="#countertop-details">5. Countertop (Elo Z30 + A920) Details</a>
+        <span class="ts" data-time="12:59">[00:12:59]</span>
+      </li>
+      <li>
+        <a href="#peripherals-connectivity">6. Connectivity, Peripherals, and SIMs</a>
+        <span class="ts" data-time="15:34">[00:15:34]</span>
+      </li>
+      <li>
+        <a href="#portal-overview">7. Genius Portal Overview and Navigation</a>
+        <span class="ts" data-time="29:40">[00:29:40]</span>
+      </li>
+      <li>
+        <a href="#reporting-analytics">8. Reporting and Analytics in the Portal</a>
+        <span class="ts" data-time="35:26">[00:35:26]</span>
+      </li>
+      <li>
+        <a href="#store-profile-hours">9. Store Profile, Hours, and Order Ahead Integration</a>
+        <span class="ts" data-time="50:40">[00:50:40]</span>
+      </li>
+      <li>
+        <a href="#store-operations-options">10. Store Operations and Business Options</a>
+        <span class="ts" data-time="52:04">[00:52:04]</span>
+      </li>
+      <li>
+        <a href="#receipts-communications">11. Receipts and Customer Communications</a>
+        <span class="ts" data-time="1:05:02">[01:05:02]</span>
+      </li>
+      <li>
+        <a href="#surcharging-dual-pricing">12. Surcharging and Dual Pricing</a>
+        <span class="ts" data-time="1:12:30">[01:12:30]</span>
+      </li>
+      <li>
+        <a href="#users-permissions">13. Users, Groups, and Permissions</a>
+        <span class="ts" data-time="1:19:56">[01:19:56]</span>
+      </li>
+      <li>
+        <a href="#time-clock">14. Time Clock Module</a>
+        <span class="ts" data-time="1:27:02">[01:27:02]</span>
+      </li>
+      <li>
+        <a href="#dealer-workflow-roadmap">15. Dealer Workflow and Roadmap</a>
+        <span class="ts" data-time="1:36:23">[01:36:23]</span>
+      </li>
+    </ul>
+  </nav>
+
+  <h2 id="session-overview">
+    1. Session Overview and Focus
+    <span class="ts" data-time="1:20">[00:01:20]</span>
+  </h2>
+  <h3>1.1 Objectives for this session</h3>
+  <ul>
+    <li>Deepen understanding of the <strong>technical aspects</strong> of Genius for Retail after the higher level demo from the previous day.</li>
+    <li>Focus areas:
+      <ul>
+        <li>Hardware lineup, device roles, and connectivity options.</li>
+        <li>Genius Portal navigation as the central back office.</li>
+        <li>Reporting and reconciliation workflows.</li>
+        <li>Configuration of store profile, operations, receipts, and business rules.</li>
+        <li>User, permissions, and time clock management.</li>
+        <li>Pricing mechanics (surcharging and dual pricing) and their constraints.</li>
+      </ul>
+    </li>
+    <li>Reinforced that quizzes are included to keep everyone engaged and to test knowledge during the session.</li>
+  </ul>
+
+  <h3>1.2 Support and demo enablement</h3>
+  <ul>
+    <li>Dealers can contact the <strong>Genius Sales Engineers at GlobalPay</strong> distribution list for:
+      <ul>
+        <li>Help with merchant demos or complex use cases.</li>
+        <li>Cross product comparisons (Retail vs Restaurant vs Enterprise).</li>
+      </ul>
+    </li>
+    <li>Restaurant and Enterprise SEs are included on that list, so dealers can get guidance on which product best fits particular scenarios.</li>
+  </ul>
+
+  <h2 id="platform-history">
+    2. Platform History and Branding Journey
+    <span class="ts" data-time="7:00">[00:07:00]</span>
+  </h2>
+  <h3>2.1 Origin as Summit and iMobile3</h3>
+  <ul>
+    <li>Originally developed as <strong>Summit</strong> by <strong>iMobile3</strong>, a software company based in Jacksonville, Florida.</li>
+    <li>Used by several marquee customers such as <strong>Scholastic book fairs</strong> to process payments across events nationwide.</li>
+  </ul>
+
+  <h3>2.2 Vital, Register, Terminal Plus, and Ovation</h3>
+  <ul>
+    <li>Summit evolved into <strong>Vital POS</strong>, which was sold by TSYS beginning around 2018.</li>
+    <li>TSYS acquired iMobile3 in 2018 and became part of the TSYS portfolio.</li>
+    <li>Global Payments acquired TSYS in 2019, bringing the platform into the Global Payments family.</li>
+    <li>On <strong>March 4, 2024</strong>, the product was rebranded to <strong>Ovation</strong>.</li>
+    <li>Direct sales also offered:
+      <ul>
+        <li><strong>Register</strong> and <strong>Terminal Plus</strong>, stripped down variants of Ovation for simpler use cases.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.3 Consolidation into Genius for Retail</h3>
+  <ul>
+    <li>In 2025, Ovation, Register, and Terminal Plus all merged into a single platform called <strong>Genius for Retail</strong>.</li>
+    <li>Today the platform is aligned under the Genius brand with distinct tiers and vertical overlays (shops, age regulated, services).</li>
+  </ul>
+
+  <h2 id="hardware-overview">
+    3. Hardware Overview and Merchant Fit
+    <span class="ts" data-time="8:23">[00:08:23]</span>
+  </h2>
+  <h3>3.1 High level hardware options</h3>
+  <ul>
+    <li><strong>Handheld</strong>:
+      <ul>
+        <li>Pax A920 Max as the go forward mobile device for Genius for Retail.</li>
+      </ul>
+    </li>
+    <li><strong>Countertop</strong>:
+      <ul>
+        <li><strong>Elo Z30</strong> tablet as the POS screen, paired with a separate Pax A920 as payment device.</li>
+      </ul>
+    </li>
+    <li>Merchants can run:
+      <ul>
+        <li>Handheld only setups.</li>
+        <li>Countertop only setups.</li>
+        <li>Hybrid setups (eg. countertop in store plus handhelds for events or line busting).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3.2 Merchant types and geographic constraints</h3>
+  <ul>
+    <li>Handhelds:
+      <ul>
+        <li>Good for mobile service professionals (plumbers, locksmiths, mobile auto service, etc.).</li>
+        <li>Strong fit for farmers markets, craft shows, remote and pop up use.</li>
+        <li>Can supplement a busy brick and mortar shop for line busting or outdoor sales.</li>
+      </ul>
+    </li>
+    <li>Countertop:
+      <ul>
+        <li>Better for fixed locations like gift stores, hardware, florists, age regulated retail and general shops with a main checkout counter.</li>
+      </ul>
+    </li>
+    <li><strong>Quebec note</strong>:
+      <ul>
+        <li>Not a fit for food service in Quebec because the platform does not support the required sales recording module or MEV device.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="handheld-details">
+    4. Handheld (Pax A920 Max) Details
+    <span class="ts" data-time="9:33">[00:09:33]</span>
+  </h2>
+  <h3>4.1 Hardware capabilities</h3>
+  <ul>
+    <li><strong>Pax A920 Max</strong> is the upgraded version of the A920:
+      <ul>
+        <li>More flash storage and RAM.</li>
+        <li>Faster processor.</li>
+        <li>Modern industrial design with larger, high resolution screen.</li>
+      </ul>
+    </li>
+    <li>Includes:
+      <ul>
+        <li>Built in battery for fully mobile use.</li>
+        <li>Built in receipt printer.</li>
+        <li>Support for Wi Fi and cellular connections.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>4.2 Connectivity and best practices</h3>
+  <ul>
+    <li>Supports <strong>password protected</strong> Wi Fi connections; does not support open, unsecured Wi Fi networks.</li>
+    <li>Can use cellular connectivity via a supported SIM for true on the road processing.</li>
+    <li>Multi comm charging base:
+      <ul>
+        <li>Allows Ethernet connectivity through the base, but the device can be knocked loose easily.</li>
+        <li>Support teams see this as an unreliable setup; strongly discouraged for production use.</li>
+        <li>Recommendation is to use a simple charging base without multi comm and rely on Wi Fi or cellular for connectivity.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>4.3 Cash and split payment limitations on handheld</h3>
+  <ul>
+    <li>The handheld version does <strong>not</strong> support all cash drawer tracking features that are available on countertop.</li>
+    <li>Advanced split payment options (splitting by item or by guests) are only available on countertop, not on handheld.</li>
+  </ul>
+
+  <h2 id="countertop-details">
+    5. Countertop (Elo Z30 + A920) Details
+    <span class="ts" data-time="12:59">[00:12:59]</span>
+  </h2>
+  <h3>5.1 Elo Z30 POS terminal</h3>
+  <ul>
+    <li>15 inch touchscreen POS station, designed for brick and mortar setups.</li>
+    <li>Connects to peripherals like:
+      <ul>
+        <li>Receipt printers.</li>
+        <li>Barcode scanners.</li>
+        <li>Cash drawers.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>5.2 Pax A920 as payments only device</h3>
+  <ul>
+    <li>In the countertop configuration, the <strong>standard A920</strong> (not the Max) is used purely as a payment terminal.</li>
+    <li>The POS runs on the Elo Z30; the A920 runs the Portico payment app only.</li>
+    <li>Card entry is done on the A920 but all POS logic and UI is controlled by the Z30.</li>
+  </ul>
+
+  <h3>5.3 Future Genius Countertop 26 (GC26)</h3>
+  <ul>
+    <li>Work is in progress to certify the <strong>GC26</strong> custom hardware as the next generation countertop device.</li>
+    <li>Timeline is targeted around Q1 or Q2 of the coming year.</li>
+    <li>Goal is a cleaner integrated countertop experience with modern hardware design.</li>
+  </ul>
+
+  <h2 id="peripherals-connectivity">
+    6. Connectivity, Peripherals, and SIMs
+    <span class="ts" data-time="15:34">[00:15:34]</span>
+  </h2>
+  <h3>6.1 Receipt printers, scanners, and cash drawers</h3>
+  <ul>
+    <li>Receipt printers:
+      <ul>
+        <li>US: <strong>Star TSP143</strong>.</li>
+        <li>Canada: <strong>Epson M30III</strong>.</li>
+      </ul>
+    </li>
+    <li>Barcode scanners:
+      <ul>
+        <li>US: <strong>Code CR90</strong>.</li>
+        <li>Canada: <strong>Datalogic</strong> model.</li>
+      </ul>
+    </li>
+    <li>Cash drawers are supported on countertop setups for merchants who still use cash.</li>
+  </ul>
+
+  <h3>6.2 SIM cards and carriers</h3>
+  <ul>
+    <li>US SIM: <strong>AT&T</strong>.</li>
+    <li>Canada SIMs:
+      <ul>
+        <li><strong>Bell</strong> and <strong>Telus</strong> currently supported.</li>
+        <li><strong>Rogers</strong> support is in progress; certification for the A920 Max with Rogers is delayed but being worked through.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="portal-overview">
+    7. Genius Portal Overview and Navigation
+    <span class="ts" data-time="29:40">[00:29:40]</span>
+  </h2>
+  <h3>7.1 App tray and switching between apps</h3>
+  <ul>
+    <li>Top of the screen includes a <strong>waffle icon</strong> (app tray) inside Genius Portal.</li>
+    <li>From the app tray, users can quickly switch between:
+      <ul>
+        <li>Point of sale.</li>
+        <li>Time clock.</li>
+        <li>Value added apps (order ahead, invoicing, analytics, customer module, etc.).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>7.2 Portal as central hub</h3>
+  <ul>
+    <li>Genius Portal is the <strong>central hub</strong> of the merchant business:
+      <ul>
+        <li>Configure store profile, hours, tax behavior, and business options.</li>
+        <li>Manage inventory, categories, and item attributes.</li>
+        <li>View sales and tender reports, transactions, and batches.</li>
+        <li>Access value added tools such as order ahead, payment analytics, and the customer module.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="reporting-analytics">
+    8. Reporting and Analytics in the Portal
+    <span class="ts" data-time="35:26">[00:35:26]</span>
+  </h2>
+  <h3>8.1 Card transaction reports</h3>
+  <ul>
+    <li>Card transaction reports provide high level metrics per tender type:
+      <ul>
+        <li>Visa, Mastercard, American Express, debit, and an all cards combined panel.</li>
+      </ul>
+    </li>
+    <li>Merchants can:
+      <ul>
+        <li>Select date ranges and, for multi location businesses, specific locations (location level view).</li>
+        <li>Export the report for comparison with processor statements.</li>
+        <li>Drill into individual transactions to see full transaction summaries.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>8.2 Cash activity report</h3>
+  <ul>
+    <li>Provides cash specific view of sales and activity.</li>
+    <li>Useful to reconcile cash drawers and understand cash heavy categories.</li>
+  </ul>
+
+  <h3>8.3 Item and category sales reports</h3>
+  <ul>
+    <li><strong>Top item sales</strong>:
+      <ul>
+        <li>Shows item level sales, quantities, refunds, discounts, and tax.</li>
+      </ul>
+    </li>
+    <li><strong>Top category sales</strong>:
+      <ul>
+        <li>Same breakdown but aggregated by category.</li>
+        <li>Often used to understand category level tax burden and refund patterns.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>8.4 Transaction and batch views</h3>
+  <ul>
+    <li><strong>Transactions</strong>:
+      <ul>
+        <li>Combined view of all tender types (cash and card).</li>
+        <li>Search tools allow filtering by date, user, register, transaction number, status (normal, refunded, split), and sale type.</li>
+        <li>Can open any transaction to view details and resend receipts.</li>
+      </ul>
+    </li>
+    <li><strong>Batches</strong>:
+      <ul>
+        <li>View and reconcile batches by date.</li>
+        <li>Useful for comparing daily batch totals against bank deposits.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="store-profile-hours">
+    9. Store Profile, Hours, and Order Ahead Integration
+    <span class="ts" data-time="50:40">[00:50:40]</span>
+  </h2>
+  <h3>9.1 Store profile basics</h3>
+  <ul>
+    <li>Store profile fields include:
+      <ul>
+        <li>Business name and contact information.</li>
+        <li>Physical address.</li>
+        <li>Website and other front facing details.</li>
+      </ul>
+    </li>
+    <li>This information is surfaced in various parts of the system including order ahead.</li>
+  </ul>
+
+  <h3>9.2 Business hours configuration</h3>
+  <ul>
+    <li>Merchants define open and close times per day of the week.</li>
+    <li>Can add multiple time segments for days with split shifts or midday closures.</li>
+    <li>Days can be marked closed by disabling the check box for that day.</li>
+  </ul>
+
+  <h3>9.3 Connection to order ahead</h3>
+  <ul>
+    <li>Order ahead configuration consumes the store hours to control:
+      <ul>
+        <li>Lead time before first available pickup time.</li>
+        <li>How close to closing time orders can be accepted.</li>
+        <li>Cut off and start times for online ordering relative to open hours.</li>
+      </ul>
+    </li>
+    <li>Correct hours configuration is required for a smooth customer order ahead experience.</li>
+  </ul>
+
+  <h2 id="store-operations-options">
+    10. Store Operations and Business Options
+    <span class="ts" data-time="52:04">[00:52:04]</span>
+  </h2>
+  <h3>10.1 Staff login methods and security</h3>
+  <ul>
+    <li>Option to allow staff to log in and out of POS using a <strong>four digit PIN</strong> instead of full email and password.</li>
+    <li>Toggle to allow staff to lock and unlock the POS screen with their PIN.</li>
+    <li>If PIN login is not enabled at the business options level, users will not see PIN settings on their user profile.</li>
+  </ul>
+
+  <h3>10.2 Refund and fraud control options</h3>
+  <ul>
+    <li>Setting to allow or disallow cash refunds on any transaction.</li>
+    <li>Best practice is to <strong>disable unrestricted cash refunds</strong> when merchants want tighter control and fewer opportunities for fraud.</li>
+    <li>Other options help ensure that higher risk functions are restricted to managers only.</li>
+  </ul>
+
+  <h3>10.3 Associate tracking and identifiers</h3>
+  <ul>
+    <li>Options to track:
+      <ul>
+        <li>Sales associate assigned to each sale.</li>
+        <li>Additional identifiers (for example, table numbers for cafes or zones for shops).</li>
+      </ul>
+    </li>
+    <li>These can be enabled or disabled to keep the POS screen clean for merchants who do not need those extra fields.</li>
+  </ul>
+
+  <h2 id="receipts-communications">
+    11. Receipts and Customer Communications
+    <span class="ts" data-time="1:05:02">[01:05:02]</span>
+  </h2>
+  <h3>11.1 Receipt flows and new order behavior</h3>
+  <ul>
+    <li>Several flows can be configured for what happens after payment:
+      <ul>
+        <li>Show the receipt selection screen (print, email, text) and then automatically start a new order.</li>
+        <li>Show receipt selection and then require the cashier to manually press complete before a new order begins, allowing multiple receipts to be generated if needed.</li>
+        <li>Skip receipts entirely and jump straight to a new order for fast, no receipt environments.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>11.2 Receipt delivery methods and content</h3>
+  <ul>
+    <li>Delivery methods:
+      <ul>
+        <li>Print.</li>
+        <li>Email.</li>
+        <li>SMS text.</li>
+      </ul>
+    </li>
+    <li>Printed or digital receipts can include:
+      <ul>
+        <li>Tax information.</li>
+        <li>Username of cashier.</li>
+        <li>Cardholder name and tender details.</li>
+      </ul>
+    </li>
+    <li>Merchants can specify a friendly <strong>display name</strong> for emailed receipts to make them easier to recognize in a customer inbox.</li>
+  </ul>
+
+  <h3>11.3 QR code promotion for order ahead</h3>
+  <ul>
+    <li>For merchants using order ahead:
+      <ul>
+        <li>Receipts can automatically include a QR code linking directly to the order ahead site.</li>
+        <li>URL is also printed below the QR code as a fallback.</li>
+      </ul>
+    </li>
+    <li>Acts as automatic marketing to drive repeat online orders.</li>
+  </ul>
+
+  <h2 id="surcharging-dual-pricing">
+    12. Surcharging and Dual Pricing
+    <span class="ts" data-time="1:12:30">[01:12:30]</span>
+  </h2>
+  <h3>12.1 Surcharging (US only)</h3>
+  <ul>
+    <li>Implementation details:
+      <ul>
+        <li>Surcharge support is available only in the <strong>United States</strong> and only on countertop devices.</li>
+        <li>Merchant and RM must submit a surcharge request form; underwriting must approve before activation.</li>
+        <li>Maintenance team configures surcharge pricing in the account and BroadPOS parameters, and pushes the updated Portico app to the Pax A920.</li>
+      </ul>
+    </li>
+    <li>Constraints:
+      <ul>
+        <li>Surcharge percentage is fixed at <strong>3%</strong>, no more and no less.</li>
+        <li>Does <strong>not</strong> apply to any debit cards, even when run as credit, nor to prepaid cards.</li>
+        <li>Certain American Express and Discover cards are also excluded.</li>
+        <li>Surcharges are <strong>not</strong> applied to invoicing, virtual terminal, or manual entry transactions.</li>
+      </ul>
+    </li>
+    <li>Settlement and signage:
+      <ul>
+        <li>Surcharge amount is included in the <strong>same deposit</strong> as the transaction, not deposited separately.</li>
+        <li>Merchants must post required signage at doors and at the register; receipts also show surcharge details.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>12.2 Dual pricing (cash discounting)</h3>
+  <ul>
+    <li>Also currently offered in the <strong>United States</strong> only.</li>
+    <li>Structure:
+      <ul>
+        <li>Cash price and card price both shown, reframing traditional cash discounting into dual pricing.</li>
+        <li>Customers paying with cash receive a discount versus the card price.</li>
+      </ul>
+    </li>
+    <li>Configuration:
+      <ul>
+        <li>Merchant can choose rates between <strong>1% and 4%</strong>.</li>
+        <li>Setup is typically faster than surcharging, but still requires correct processing setup and signage.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="users-permissions">
+    13. Users, Groups, and Permissions
+    <span class="ts" data-time="1:19:56">[01:19:56]</span>
+  </h2>
+  <h3>13.1 User accounts</h3>
+  <ul>
+    <li>Each user has:
+      <ul>
+        <li>Name and email address (login identity).</li>
+        <li>Password which can be reset by an admin.</li>
+        <li>Assignment to one or more locations (for multi location merchants).</li>
+      </ul>
+    </li>
+    <li><strong>Email uniqueness rule</strong>:
+      <ul>
+        <li>A single email address can only be used once per channel and cannot belong to multiple user accounts.</li>
+      </ul>
+    </li>
+    <li>Users can be marked <strong>active</strong> or <strong>inactive</strong>:
+      <ul>
+        <li>Inactivation is useful for seasonal staff; their account can be reactivated later without recreating it.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>13.2 Groups vs roles</h3>
+  <ul>
+    <li><strong>Groups</strong>:
+      <ul>
+        <li>Control access and permissions in the POS and portal (what a user can see and do).</li>
+        <li>Changing a group setting updates permissions for all users in that group.</li>
+        <li>Examples: cashiers, supervisors, managers, owners.</li>
+      </ul>
+    </li>
+    <li><strong>Roles</strong>:
+      <ul>
+        <li>Used for time clock and payroll contexts, not for POS permissions.</li>
+        <li>Define pay type (hourly vs salary) and whether the role can receive tips.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="time-clock">
+    14. Time Clock Module
+    <span class="ts" data-time="1:27:02">[01:27:02]</span>
+  </h2>
+  <h3>14.1 Purpose and current scope</h3>
+  <ul>
+    <li>Built in time clock to track employee hours and breaks.</li>
+    <li>Provides exportable data to support payroll but:
+      <ul>
+        <li>Does <strong>not</strong> currently cut checks.</li>
+        <li>Does not yet integrate with external payroll systems.</li>
+        <li>Does not include full scheduling functionality today.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>14.2 Enabling and configuring time clock</h3>
+  <ul>
+    <li>Time clock must be enabled in the module status section before it can be used.</li>
+    <li>Configuration includes:
+      <ul>
+        <li>Pay periods (weekly, biweekly, etc.).</li>
+        <li>Rules around breaks and overtime.</li>
+        <li>Options for whether breaks are paid and thresholds for break duration.</li>
+      </ul>
+    </li>
+    <li>Best practice: give a minute or two of grace beyond the official break length to avoid constant manual adjustments.</li>
+  </ul>
+
+  <h3>14.3 Roles and tip handling in time clock</h3>
+  <ul>
+    <li>Each role can be configured as:
+      <ul>
+        <li>Hourly or salaried.</li>
+        <li>Eligible to receive tips or not.</li>
+      </ul>
+    </li>
+    <li>Even for salary roles, the system calculates an hourly equivalent for reporting purposes.</li>
+  </ul>
+
+  <h2 id="dealer-workflow-roadmap">
+    15. Dealer Workflow and Roadmap
+    <span class="ts" data-time="1:36:23">[01:36:23]</span>
+  </h2>
+  <h3>15.1 Current white glove configuration support</h3>
+  <ul>
+    <li>Today, a <strong>white glove service team</strong> is available to install and configure merchant accounts for dealers.</li>
+    <li>This is particularly useful while dealers are still ramping up on the product and learning configuration details.</li>
+  </ul>
+
+  <h3>15.2 Limitations around shared access today</h3>
+  <ul>
+    <li>Because each email can only be used once, it is difficult today for a single dealer login to manage many merchant accounts directly.</li>
+  </ul>
+
+  <h3>15.3 Future agency level access</h3>
+  <ul>
+    <li>Roadmap includes an <strong>agency level</strong> or dealer level view similar to what Genius for Restaurants uses:
+      <ul>
+        <li>Dealers log in at an agency level and see a list of their merchant locations.</li>
+        <li>Can switch between merchants from a drop down and configure each account without separate logins per merchant.</li>
+      </ul>
+    </li>
+    <li>Goal is to roll this out in the near future so dealers can take on more configuration directly as comfort grows.</li>
+  </ul>
+
+  <script>
+    (function () {
+      // Replace this with your actual YouTube video ID once you have it
+      var VIDEO_ID = "0UYcbjeJjzI";
+      var player = document.getElementById("ytplayer");
+      var baseUrl = "https://www.youtube.com/embed/" + VIDEO_ID;
+
+      function timeStringToSeconds(t) {
+        if (!t) return 0;
+        var parts = t.split(":").map(Number);
+        if (parts.length === 3) {
+          return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        } else if (parts.length === 2) {
+          return parts[0] * 60 + parts[1];
+        } else if (parts.length === 1) {
+          return parts[0] || 0;
+        }
+        return 0;
+      }
+
+      function jumpToTime(timeStr) {
+        var seconds = timeStringToSeconds(timeStr);
+        var url = baseUrl + "?start=" + seconds + "&autoplay=1";
+        player.src = url;
+      }
+
+      document.querySelectorAll(".ts[data-time]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          var t = el.getAttribute("data-time");
+          if (t) {
+            jumpToTime(t);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
